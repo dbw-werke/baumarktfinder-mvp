@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./SiteFooter.module.css";
 
@@ -5,7 +6,12 @@ export default function SiteFooter() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <Link className={styles.brand} href="/" prefetch={false}>Baumarktfinder</Link>
+        <Link className={`brand ${styles.brand}`} href="/" prefetch={false}>
+          <span className="brandIcon" aria-hidden="true">
+            <Image src="/baumarktfinder-logo.png" alt="" width={34} height={34} sizes="34px" />
+          </span>
+          <span>BAUMARKT</span><strong>FINDER</strong>
+        </Link>
         <p className={styles.slogan}>Spare Zeit. Spare Geld.</p>
         <div className={styles.divider} />
         <nav className={styles.links} aria-label="Rechtliches und Kontakt">
