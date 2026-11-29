@@ -8,7 +8,7 @@ export default function SiteFooter() {
       <div className={styles.inner}>
         <Link className={`brand ${styles.brand}`} href="/" prefetch={false}>
           <span className="brandIcon" aria-hidden="true">
-            <Image src="/baumarktfinder-logo.png" alt="" width={34} height={34} sizes="34px" />
+            <Image src="/baumarktfinder-logo.png" alt="" width={40} height={40} sizes="(max-width: 600px) 34px, 40px" />
           </span>
           <span>BAUMARKT</span><strong>FINDER</strong>
         </Link>
