@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-10-23T07:32:42.528Z",
+  "generated_at": "2026-11-29T18:48:15.889Z",
   "canonical_material_ids": {
     "gipskarton-standard-12-5-1200-600-v1": "4a544080-5b47-920c-c3e2-4a5a9b879b2e",
     "gipskarton-standard-12-5-2000-1250-v1": "2d750efa-4af5-e9b4-5416-89678194f058",
@@ -109,11 +109,17 @@
       "unit": "piece",
       "package_quantity": 1000,
       "currency": "EUR",
-      "checked_at": "2026-10-23T07:30:46.657Z",
+      "checked_at": "2026-11-29T18:45:09.001Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
-      "availability": "InStock"
+      "availability": "InStock",
+      "observed_specs": {
+        "length_mm": 35,
+        "diameter_mm": 3.5,
+        "pieces": 1000,
+        "type": "tn"
+      }
     },
     {
       "material_id": "030e5226-e380-dcb0-40f7-bc6a7218ad2a",
@@ -214,7 +220,7 @@
       "unit": "m",
       "package_quantity": 2,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:23.120Z",
+      "checked_at": "2026-11-29T18:46:16.993Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -309,7 +315,7 @@
       "unit": "l",
       "package_quantity": 5,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:00.987Z",
+      "checked_at": "2026-11-29T18:46:19.479Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -372,13 +378,14 @@
       "unit": "kg",
       "package_quantity": 15,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:14.295Z",
+      "checked_at": "2026-11-29T18:46:44.565Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
       "availability": "InStock",
       "observed_specs": {
         "weight_kg": 15,
+        "color": "weiss",
         "type": "rollputz"
       }
     },
@@ -481,7 +488,7 @@
       "unit": "kg",
       "package_quantity": 25,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:07.612Z",
+      "checked_at": "2026-11-29T18:44:43.973Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -580,6 +587,44 @@
           "transparent"
         ]
       },
+      "store_id": "hornbach",
+      "product_name": "MODULAN 620 Maler-Acryl A2 weiß 300 ml; Acrylatbasis",
+      "product_url": "https://www.hornbach.de/p/modulan-620-maler-acryl-a2-weiss-300-ml/5803390/",
+      "price": 3.95,
+      "unit_price": 13.17,
+      "unit": "l",
+      "package_quantity": 0.3,
+      "currency": "EUR",
+      "checked_at": "2026-11-29T18:45:49.185Z",
+      "source": "automatic",
+      "price_scope": "chain",
+      "verified": true,
+      "availability": "InStock",
+      "observed_specs": {
+        "volume_l": 0.3,
+        "color": "weiss",
+        "type": "acryl"
+      }
+    },
+    {
+      "material_id": "23aa28b5-5e69-1a1c-65c7-c68c4fb11c57",
+      "canonical_slug": "acryl-weiss-300ml-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "acryl",
+        "volume_l": 0.3,
+        "color": "weiss",
+        "required_terms": [
+          "acryl",
+          "weiß",
+          "überstreichbar"
+        ],
+        "excluded_terms": [
+          "silikon",
+          "parkett",
+          "transparent"
+        ]
+      },
       "store_id": "obi",
       "product_name": "Soudal Riss & Putz Acryl Weiß 300 ml",
       "product_url": "https://www.obi.de/p/3016573/soudal-riss-putz-acryl-weiss-300-ml",
@@ -596,6 +641,44 @@
       "observed_specs": {
         "volume_l": 0.3,
         "type": "acryl"
+      }
+    },
+    {
+      "material_id": "26727068-e723-f466-abd2-17ae49e3338b",
+      "canonical_slug": "cd60-27-4000-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "cd",
+        "length_mm": 4000,
+        "width_mm": 60,
+        "height_mm": 27,
+        "required_terms": [
+          "cd"
+        ],
+        "excluded_terms": [
+          "ud",
+          "cw",
+          "uw"
+        ]
+      },
+      "store_id": "hornbach",
+      "product_name": "Knauf CD-Deckenprofil 4000 mm x 60 mm x 27 mm",
+      "product_url": "https://www.hornbach.de/p/knauf-cd-deckenprofil-4000-mm-x-60-mm-x-27-mm/260731/",
+      "price": 11.35,
+      "unit_price": 2.84,
+      "unit": "m",
+      "package_quantity": 4,
+      "currency": "EUR",
+      "checked_at": "2026-11-29T18:47:02.155Z",
+      "source": "automatic",
+      "price_scope": "chain",
+      "verified": true,
+      "availability": "InStock",
+      "observed_specs": {
+        "length_mm": 4000,
+        "width_mm": 60,
+        "height_mm": 27,
+        "type": "cd"
       }
     },
     {
@@ -658,7 +741,7 @@
       "unit": "kg",
       "package_quantity": 30,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:05.491Z",
+      "checked_at": "2026-11-29T18:44:49.010Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -806,7 +889,7 @@
       "unit": "m2",
       "package_quantity": 2.5,
       "currency": "EUR",
-      "checked_at": "2026-10-01T15:52:25.327Z",
+      "checked_at": "2026-11-29T18:43:48.906Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -963,13 +1046,14 @@
       "unit": "l",
       "package_quantity": 0.31,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:29:50.144Z",
+      "checked_at": "2026-11-29T18:45:01.558Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
       "availability": "InStock",
       "observed_specs": {
         "volume_l": 0.31,
+        "color": "weiss",
         "type": "acryl"
       }
     },
@@ -1073,7 +1157,7 @@
       "unit": "m",
       "package_quantity": 3,
       "currency": "EUR",
-      "checked_at": "2026-10-01T15:53:38.564Z",
+      "checked_at": "2026-11-29T18:44:01.407Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -1152,7 +1236,7 @@
       "unit": "m2",
       "package_quantity": 0.72,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:14.055Z",
+      "checked_at": "2026-11-29T18:43:46.374Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -1357,7 +1441,7 @@
       "unit": "m",
       "package_quantity": 3.1,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:29:52.180Z",
+      "checked_at": "2026-11-29T18:45:36.871Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -1429,13 +1513,14 @@
       "unit": "kg",
       "package_quantity": 10,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:46.065Z",
+      "checked_at": "2026-11-29T18:46:59.448Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
       "availability": "InStock",
       "observed_specs": {
         "weight_kg": 10,
+        "color": "weiss",
         "type": "rollputz"
       }
     },
@@ -1497,7 +1582,7 @@
       "unit": "kg",
       "package_quantity": 25,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:25.290Z",
+      "checked_at": "2026-11-29T18:45:59.462Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -1596,14 +1681,14 @@
         ]
       },
       "store_id": "hornbach",
-      "product_name": "Knauf SM700 Pro Putzmörtel 25 kg",
-      "product_url": "https://www.hornbach.de/p/knauf-sm700-pro-putzmoertel-25-kg/12027001/",
-      "price": 33.9,
-      "unit_price": 1.36,
+      "product_name": "Baumit Zementsockelputz Unter- und Oberputz für Schweres Mauerwerk für innen und aussen 25 kg",
+      "product_url": "https://www.hornbach.de/p/baumit-zementsockelputz-unter-und-oberputz-fuer-schweres-mauerwerk-fuer-innen-und-aussen-25-kg/7196554/",
+      "price": 10.35,
+      "unit_price": 0.41,
       "unit": "kg",
       "package_quantity": 25,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:18.802Z",
+      "checked_at": "2026-11-29T18:46:44.571Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -1611,6 +1696,85 @@
       "observed_specs": {
         "weight_kg": 25,
         "type": "sockelputz"
+      }
+    },
+    {
+      "material_id": "643f3851-9e57-4d95-7a65-f074ce1aeeb4",
+      "canonical_slug": "glaswolle-034-120-5-76m2-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "glaswolle-klemmfilz",
+        "thickness_mm": 120,
+        "width_mm": 1200,
+        "length_mm": 4800,
+        "pieces": 1,
+        "thermal_conductivity": 0.034,
+        "area_m2": 5.76,
+        "required_terms": [
+          "klemmfilz",
+          "034"
+        ],
+        "excluded_terms": [
+          "steinwolle"
+        ]
+      },
+      "store_id": "hornbach",
+      "product_name": "ISOVER Klemmfilz Integra ZKF 1-034 Lanaé Zwischensparrendämmung für Steildach 4800 mm x 1200 mm x 120 mm Rolle = 5,76 m²",
+      "product_url": "https://www.hornbach.de/p/isover-klemmfilz-integra-zkf-1-034-lanae-zwischensparrendaemmung-fuer-steildach-4800-mm-x-1200-mm-x-120-mm-rolle-5-76-m/12358612/",
+      "price": 48.38,
+      "unit_price": 8.4,
+      "unit": "m2",
+      "package_quantity": 5.76,
+      "currency": "EUR",
+      "checked_at": "2026-11-29T18:48:03.352Z",
+      "source": "automatic",
+      "price_scope": "chain",
+      "verified": true,
+      "availability": "InStock",
+      "observed_specs": {
+        "thermal_conductivity": 0.034,
+        "width_mm": 1200,
+        "length_mm": 4800,
+        "thickness_mm": 120,
+        "area_m2": 5.76,
+        "pieces": 1,
+        "type": "glaswolle-klemmfilz"
+      }
+    },
+    {
+      "material_id": "6c7ac510-90ec-bcd9-d768-4384821e0e7c",
+      "canonical_slug": "zement-5kg-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "zement",
+        "weight_kg": 5,
+        "required_terms": [
+          "zement"
+        ],
+        "excluded_terms": [
+          "mörtel",
+          "estrich",
+          "beton",
+          "farbe",
+          "putz"
+        ]
+      },
+      "store_id": "hornbach",
+      "product_name": "Baumit Zement 5 kg",
+      "product_url": "https://www.hornbach.de/p/baumit-zement-5-kg/7196546/",
+      "price": 4.75,
+      "unit_price": 0.95,
+      "unit": "kg",
+      "package_quantity": 5,
+      "currency": "EUR",
+      "checked_at": "2026-11-29T18:47:02.146Z",
+      "source": "automatic",
+      "price_scope": "chain",
+      "verified": true,
+      "availability": "InStock",
+      "observed_specs": {
+        "weight_kg": 5,
+        "type": "zement"
       }
     },
     {
@@ -1640,11 +1804,16 @@
       "unit": "l",
       "package_quantity": 0.75,
       "currency": "EUR",
-      "checked_at": "2026-10-01T21:02:51.916Z",
+      "checked_at": "2026-11-29T18:45:41.832Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
-      "availability": "InStock"
+      "availability": "InStock",
+      "observed_specs": {
+        "volume_l": 0.75,
+        "color": "beige",
+        "type": "1k-b2-genius"
+      }
     },
     {
       "material_id": "7911616b-c5fe-d6b0-1bbc-6ee25d740aed",
@@ -1673,19 +1842,19 @@
       "unit": "m2",
       "package_quantity": 9,
       "currency": "EUR",
-      "checked_at": "2026-10-12T20:51:07.436Z",
+      "checked_at": "2026-11-29T18:47:24.727Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
       "availability": "InStock",
       "observed_specs": {
+        "thermal_conductivity": 0.04,
         "width_mm": 625,
         "length_mm": 1200,
         "thickness_mm": 40,
         "area_m2": 9,
         "pieces": 12,
-        "type": "steinwolle-trennwandplatte",
-        "thermal_conductivity": 0.04
+        "type": "steinwolle-trennwandplatte"
       }
     },
     {
@@ -1711,7 +1880,7 @@
       "unit": "l",
       "package_quantity": 0.5,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:09.798Z",
+      "checked_at": "2026-11-29T18:46:42.104Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -1800,7 +1969,7 @@
       "unit": "kg",
       "package_quantity": 30,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:03.217Z",
+      "checked_at": "2026-11-29T18:44:56.565Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -1838,6 +2007,44 @@
       "observed_specs": {
         "weight_kg": 30,
         "type": "ansetzgips"
+      }
+    },
+    {
+      "material_id": "9d6af0d6-b275-9449-91c4-9d23d19e6d71",
+      "canonical_slug": "nonius-unterteil-cd60-130-100-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "nonius-unterteil",
+        "length_mm": 130,
+        "pieces": 100,
+        "profile": "cd60/27",
+        "required_terms": [
+          "nonius",
+          "unterteil",
+          "60",
+          "27"
+        ],
+        "excluded_terms": [
+          "oberteil"
+        ]
+      },
+      "store_id": "hornbach",
+      "product_name": "Knauf Nonius-Hänger-Unterteil für CD 60 mm / 27 mm 130 mm Pack = 100 St",
+      "product_url": "https://www.hornbach.de/p/knauf-nonius-haenger-unterteil-fuer-cd-60-mm-27-mm-130-mm-pack-100-st/7147417/",
+      "price": 45.65,
+      "unit_price": 0.46,
+      "unit": "piece",
+      "package_quantity": 100,
+      "currency": "EUR",
+      "checked_at": "2026-11-29T18:47:33.561Z",
+      "source": "automatic",
+      "price_scope": "chain",
+      "verified": true,
+      "availability": "InStock",
+      "observed_specs": {
+        "pieces": 100,
+        "length_mm": 130,
+        "type": "nonius-unterteil"
       }
     },
     {
@@ -1909,7 +2116,7 @@
       "unit": "piece",
       "package_quantity": 1000,
       "currency": "EUR",
-      "checked_at": "2026-10-12T20:51:05.392Z",
+      "checked_at": "2026-11-29T18:45:04.134Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -1998,6 +2205,40 @@
       }
     },
     {
+      "material_id": "c509a60b-9d8c-a718-12b9-c4dc02b37760",
+      "canonical_slug": "randdaemmstreifen-8-150-50000-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "randdaemmstreifen",
+        "thickness_mm": 8,
+        "width_mm": 150,
+        "length_mm": 50000,
+        "required_terms": [
+          "randdämmstreifen",
+          "folienlasche"
+        ]
+      },
+      "store_id": "hornbach",
+      "product_name": "swisspor BOARD Randdämmstreifen mit Lasche 150 mm x 8 mm 50 m Rolle",
+      "product_url": "https://www.hornbach.de/p/swisspor-board-randdaemmstreifen-mit-lasche-150-mm-x-8-mm-50-m-rolle/12501330/",
+      "price": 28.45,
+      "unit_price": 0.57,
+      "unit": "m",
+      "package_quantity": 50,
+      "currency": "EUR",
+      "checked_at": "2026-11-29T18:48:05.803Z",
+      "source": "automatic",
+      "price_scope": "chain",
+      "verified": true,
+      "availability": "InStock",
+      "observed_specs": {
+        "width_mm": 150,
+        "length_mm": 50000,
+        "thickness_mm": 8,
+        "type": "randdaemmstreifen"
+      }
+    },
+    {
       "material_id": "c8288465-c1df-0c3a-e05a-773e75a6b678",
       "canonical_slug": "knauf-uniflott-finish-8kg-v1",
       "canonical_version": 1,
@@ -2018,11 +2259,15 @@
       "unit": "kg",
       "package_quantity": 8,
       "currency": "EUR",
-      "checked_at": "2026-10-01T15:55:53.182Z",
+      "checked_at": "2026-11-29T18:44:46.506Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
-      "availability": "InStock"
+      "availability": "InStock",
+      "observed_specs": {
+        "weight_kg": 8,
+        "type": "fertigspachtel"
+      }
     },
     {
       "material_id": "cf20d372-e5f7-f8b6-4181-7ea97cc9dc4d",
@@ -2076,7 +2321,7 @@
       "unit": "l",
       "package_quantity": 0.75,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:50.051Z",
+      "checked_at": "2026-11-29T18:46:19.485Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -2171,12 +2416,12 @@
       "store_id": "hornbach",
       "product_name": "Knauf Direktabhänger 125 mm für CD Profil 60 mm / 27 mm",
       "product_url": "https://www.hornbach.de/p/knauf-direktabhaenger-125-mm-fuer-cd-profil-60-mm-27-mm/7017220/",
-      "price": 0.58,
-      "unit_price": 0.58,
+      "price": 0.6,
+      "unit_price": 0.6,
       "unit": "piece",
       "package_quantity": 1,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:29:56.684Z",
+      "checked_at": "2026-11-29T18:46:16.999Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -2220,6 +2465,49 @@
         "length_mm": 125,
         "pieces": 1,
         "type": "direktabhaenger"
+      }
+    },
+    {
+      "material_id": "d1e921f2-4f35-e8ef-9fd5-996c1f987776",
+      "canonical_slug": "glaswolle-034-100-6-72m2-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "glaswolle-klemmfilz",
+        "thickness_mm": 100,
+        "width_mm": 1200,
+        "length_mm": 5600,
+        "pieces": 1,
+        "thermal_conductivity": 0.034,
+        "area_m2": 6.72,
+        "required_terms": [
+          "klemmfilz",
+          "034"
+        ],
+        "excluded_terms": [
+          "steinwolle"
+        ]
+      },
+      "store_id": "hornbach",
+      "product_name": "ISOVER Klemmfilz Integra ZKF 1-034 Lanaé Zwischensparrendämmung für Steildach 5600 mm x 1200 mm x 100 mm Rolle = 6,72 m²",
+      "product_url": "https://www.hornbach.de/p/isover-klemmfilz-integra-zkf-1-034-lanae-zwischensparrendaemmung-fuer-steildach-5600-mm-x-1200-mm-x-100-mm-rolle-6-72-m/12358614/",
+      "price": 46.6,
+      "unit_price": 6.93,
+      "unit": "m2",
+      "package_quantity": 6.72,
+      "currency": "EUR",
+      "checked_at": "2026-11-29T18:48:00.811Z",
+      "source": "automatic",
+      "price_scope": "chain",
+      "verified": true,
+      "availability": "InStock",
+      "observed_specs": {
+        "thermal_conductivity": 0.034,
+        "width_mm": 1200,
+        "length_mm": 5600,
+        "thickness_mm": 100,
+        "area_m2": 6.72,
+        "pieces": 1,
+        "type": "glaswolle-klemmfilz"
       }
     },
     {
@@ -2332,6 +2620,36 @@
           "perlfix"
         ]
       },
+      "store_id": "hornbach",
+      "product_name": "Knauf Perlfix Ansetzgips 10 kg",
+      "product_url": "https://www.hornbach.de/p/knauf-perlfix-ansetzgips-10-kg/275898/",
+      "price": 9.45,
+      "unit_price": 0.95,
+      "unit": "kg",
+      "package_quantity": 10,
+      "currency": "EUR",
+      "checked_at": "2026-11-29T18:46:39.566Z",
+      "source": "automatic",
+      "price_scope": "chain",
+      "verified": true,
+      "availability": "InStock",
+      "observed_specs": {
+        "weight_kg": 10,
+        "type": "ansetzgips"
+      }
+    },
+    {
+      "material_id": "d8231910-6f33-8873-2e32-39dd3ac29e32",
+      "canonical_slug": "knauf-perlfix-10kg-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "ansetzgips",
+        "weight_kg": 10,
+        "required_terms": [
+          "knauf",
+          "perlfix"
+        ]
+      },
       "store_id": "toom",
       "product_name": "Knauf Ansatzgips 'Perlfix' 10 kg",
       "product_url": "https://toom.de/p/ansatzgips-perlfix-10-kg/3053150",
@@ -2374,7 +2692,7 @@
       "unit": "m2",
       "package_quantity": 10,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:29:49.321Z",
+      "checked_at": "2026-11-29T18:46:11.972Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -2476,7 +2794,7 @@
       "unit": "l",
       "package_quantity": 5,
       "currency": "EUR",
-      "checked_at": "2026-10-01T15:51:44.264Z",
+      "checked_at": "2026-11-29T18:45:21.853Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -2509,7 +2827,7 @@
       "unit": "l",
       "package_quantity": 5,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:20.873Z",
+      "checked_at": "2026-11-29T18:44:59.067Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -2637,13 +2955,14 @@
       "unit": "l",
       "package_quantity": 0.31,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:30:16.547Z",
+      "checked_at": "2026-11-29T18:46:19.490Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
       "availability": "InStock",
       "observed_specs": {
         "volume_l": 0.31,
+        "color": "weiss",
         "type": "sanitaer-silikon"
       }
     },
@@ -2740,11 +3059,16 @@
       "unit": "l",
       "package_quantity": 0.31,
       "currency": "EUR",
-      "checked_at": "2026-10-01T15:53:24.542Z",
+      "checked_at": "2026-11-29T18:45:39.289Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
-      "availability": "InStock"
+      "availability": "InStock",
+      "observed_specs": {
+        "volume_l": 0.31,
+        "color": "weiss",
+        "type": "sanitaer-silikon-acetat"
+      }
     },
     {
       "material_id": "f123e8b4-bcc3-d801-e8b3-72eb5412c728",
@@ -2771,7 +3095,7 @@
       "unit": "kg",
       "package_quantity": 5,
       "currency": "EUR",
-      "checked_at": "2026-10-01T15:54:51.060Z",
+      "checked_at": "2026-11-29T18:44:49.212Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -2806,7 +3130,7 @@
       "unit": "kg",
       "package_quantity": 5,
       "currency": "EUR",
-      "checked_at": "2026-10-01T15:56:10.656Z",
+      "checked_at": "2026-11-29T18:44:41.513Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -2942,7 +3266,7 @@
       "unit": "m2",
       "package_quantity": 2.5,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:29:59.343Z",
+      "checked_at": "2026-11-29T18:43:51.390Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
@@ -3056,7 +3380,7 @@
       "unit": "m",
       "package_quantity": 2.6,
       "currency": "EUR",
-      "checked_at": "2026-10-12T12:29:54.430Z",
+      "checked_at": "2026-11-29T18:46:14.460Z",
       "source": "automatic",
       "price_scope": "chain",
       "verified": true,
