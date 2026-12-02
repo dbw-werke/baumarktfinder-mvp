@@ -1,9 +1,8 @@
 import definitions from "../../supabase/canonical-materials.json";
 import snapshot from "../data/verified-catalog-snapshot.json";
 import type { BaseUnit } from "../services/materialSuggestions";
-import { validateStorePrice, type StorePrice } from "../services/prices";
-import { getVariantDistance, hasComparableSpecification, productPurposeConflict } from "./productCompatibility.mjs";
-import { isRequestedProductPrice, preferPrice, requestedProduct } from "./requestedProducts";
+import { getPriceFreshness, validateStorePrice, type StorePrice } from "../services/prices";
+import { getMaterialGroupKey, getVariantDistance, hasComparableSpecification, productPurposeConflict } from "./productCompatibility.mjs";
 
 export { getVariantDistance } from "./productCompatibility.mjs";
 
@@ -21,13 +20,23 @@ export type CanonicalMaterial = {
 };
 export type ChainOfferSelection = {
   price?: StorePrice;
-  match: "exact" | "alternative" | "unavailable";
+  match: "exact" | "alternative" | "group" | "unavailable";
   actualSpecification: string | null;
   preferredSpecification: string;
   explanation: string;
   specificationWarning?: string;
   requestedProduct?: boolean;
 };
+
+/** One existing option per group; retain an explicit selection and all offer metadata. */
+export function getMaterialGroupOptions<T extends CanonicalMaterial>(materials: readonly T[], selectedId?: string): T[] {
+  const groups = new Map<string, T>();
+  for (const material of materials) {
+    const key = getMaterialGroupKey(material);
+    if (key && (!groups.has(key) || material.id === selectedId)) groups.set(key, material);
+  }
+  return [...groups.values()];
+}
 
 /** Canonical definitions and their seed IDs only; this does not generate offers. */
 export function getCanonicalComparisonCatalog(): CanonicalMaterial[] {
@@ -71,7 +80,8 @@ export function selectChainOffer(target: CanonicalMaterial, offers: readonly Sto
   const preferredSpecification = formatMaterialSpecification(target);
   const unavailable: ChainOfferSelection = { match: "unavailable", actualSpecification: null, preferredSpecification,
     explanation: "Kein geprüftes Angebot für diese Materialauswahl" };
-  if (!hasComparableSpecification(target)) return unavailable;
+  const targetGroup = getMaterialGroupKey(target);
+  if (!targetGroup) return unavailable;
   const chains = new Set(offers.map((offer) => offer.store_id));
   const chain = chainId ?? (chains.size === 1 ? [...chains][0] : undefined);
   if (!chain) return unavailable;
@@ -84,36 +94,31 @@ export function selectChainOffer(target: CanonicalMaterial, offers: readonly Sto
   }
   for (const id of duplicateIds) byId.delete(id);
   const preferred = byId.get(target.id);
-  if (!preferred || target.canonical_version !== preferred.canonical_version || getVariantDistance(target, preferred) !== 0) return unavailable;
+  if (!preferred || target.canonical_version !== preferred.canonical_version
+    || getMaterialGroupKey(preferred) !== targetGroup || getVariantDistance(target, preferred) !== 0) return unavailable;
 
   const latest = new Map<string, StorePrice>();
   for (const offer of offers) {
     const material = byId.get(offer.material_id);
     if (!material || !hasComparableSpecification(material) || offer.store_id !== chain
+      || ("verified" in offer && offer.verified !== true)
       || productPurposeConflict(target, offer)
       || offer.unit !== material.base_unit || Math.abs(offer.package_quantity - material.package_quantity) > Math.max(1e-8, material.package_quantity * 1e-8)) continue;
     // StorePrice is an already verified service result; validate its transport fields again.
     const price = validateStorePrice({ ...offer, verified: true }, material.id, [chain]);
     if (!price) continue;
-    const previous = latest.get(material.id);
-    if (preferPrice(price, previous)
-      || (previous && isRequestedProductPrice(price) === isRequestedProductPrice(previous)
-        && price.checked_at === previous.checked_at && price.product_url.localeCompare(previous.product_url) < 0)) latest.set(material.id, price);
+    const url = new URL(price.product_url);
+    const key = `${material.id}:${url.origin}${url.pathname.replace(/\/$/, "")}`;
+    const previous = latest.get(key);
+    // Never allow an older cheap price to compete with a later observation of the same article.
+    if (!previous || Date.parse(price.checked_at) > Date.parse(previous.checked_at)
+      || (price.checked_at === previous.checked_at && price.price > previous.price)) latest.set(key, price);
   }
-  const requested = requestedProduct(preferred.id, chain);
-  const requestedPrice = requested && latest.get(requested.material_id);
-  const requestedMaterial = requested && byId.get(requested.material_id);
-  if (requested && requestedPrice && requestedMaterial && isRequestedProductPrice(requestedPrice)
-    && requestedMaterial.product_family === preferred.product_family) {
-    return { price: requestedPrice, match: requestedMaterial.id === preferred.id ? "exact" : "alternative", requestedProduct: true,
-      actualSpecification: formatMaterialSpecification(requestedMaterial), preferredSpecification,
-      explanation: "Ausgewähltes Produkt", specificationWarning: requested.note || undefined };
-  }
-  const exact = latest.get(preferred.id);
-  if (exact) return { price: exact, match: "exact", actualSpecification: formatMaterialSpecification(preferred), preferredSpecification, explanation: "Wunschgröße" };
-
-  const alternatives = [...latest.values()].flatMap((price) => {
+  const freshnessOrder = { fresh: 0, cached: 0, stale: 1 };
+  const now = Date.now();
+  const candidates = [...latest.values()].flatMap((price) => {
     const material = byId.get(price.material_id)!;
+    if (/^(?:OutOfStock|Discontinued|SoldOut)$/i.test((price.availability ?? "").split("/").pop()!)) return [];
     // Legacy CD-hanger metadata omitted the section. The user's verified TOOM SKU
     // remains the same product when the hourly reader returns its shorter title.
     // Evidence: docs/evidence/profiles-bands-hangers-20261017.json (3153733).
@@ -124,22 +129,15 @@ export function selectChainOffer(target: CanonicalMaterial, offers: readonly Sto
     const confirmedCdSection = preferred.product_family === "direktabhaenger" && material.product_family === "direktabhaenger"
       && preferred.specs.profile === "cd60/27" && material.specs.profile === "cd"
       && (/\bcd(?:[ -]?profil[e]?)?\s*60\s*(?:mm)?\s*\/\s*27\s*(?:mm)?\b/i.test(price.product_name) || verifiedToomHanger);
-    const distance = getVariantDistance(preferred, confirmedCdSection ? { ...material, specs: { ...material.specs, profile: "cd60/27" } } : material);
-    if (distance !== null) return [{ price, material, distance, specificationWarning: preferred.product_family === "dampfbremse"
-      && preferred.specs.sd_m && material.specs.sd_min_m ? "Feuchtevariable Alternative · Eignung für den Aufbau prüfen" : undefined as string | undefined }];
-    // Explicit user-selected screenshot alternatives only; insulation matching otherwise stays strict.
-    const referenceTarget = preferred.product_family === "mineralwolle" && preferred.specs.type === "glaswolle-klemmfilz"
-      && preferred.specs.thickness_mm === 120 && preferred.specs.width_mm === 1200 && preferred.specs.thermal_conductivity === .035
-      && material.specs.type === "glaswolle-klemmfilz" && material.specs.width_mm === 1200 && material.specs.pieces === 1 && price.source === "manual";
-    const bauhausRoll = referenceTarget && chain === "bauhaus" && /\/p\/33169235\/?$/.test(price.product_url)
-      && material.specs.thickness_mm === 100 && material.specs.length_mm === 5600 && material.package_quantity === 6.72 && material.specs.thermal_conductivity === .035;
-    const hornbachRoll = referenceTarget && chain === "hornbach" && /\/12358612\/?$/.test(price.product_url)
-      && material.specs.thickness_mm === 120 && material.specs.length_mm === 4800 && material.package_quantity === 5.76 && material.specs.thermal_conductivity === .034;
-    return bauhausRoll || hornbachRoll ? [{ price, material, distance: 10, specificationWarning: bauhausRoll
-      ? "100 mm statt 120 mm · abweichende Dämmstärke" : "WLG 034 · 5,76 m² pro Rolle" }] : [];
-  }).sort((left, right) => left.distance - right.distance || left.price.unit_price - right.price.unit_price
-    || Date.parse(right.price.checked_at) - Date.parse(left.price.checked_at) || left.material.id.localeCompare(right.material.id));
-  const alternative = alternatives[0];
-  return alternative ? { price: alternative.price, match: "alternative", actualSpecification: formatMaterialSpecification(alternative.material), preferredSpecification,
-    explanation: "Alternative Größe – kein geprüftes Angebot der Wunschgröße", specificationWarning: alternative.specificationWarning } : unavailable;
+    const comparable = confirmedCdSection ? { ...material, specs: { ...material.specs, profile: "cd60/27" } } : material;
+    return getMaterialGroupKey(comparable) === targetGroup ? [{ price, material }] : [];
+  }).sort((left, right) => freshnessOrder[getPriceFreshness(left.price.checked_at, now)] - freshnessOrder[getPriceFreshness(right.price.checked_at, now)]
+    // Compare unrounded base prices; rounded display values must not select the wrong pack.
+    || left.price.price / left.price.package_quantity - right.price.price / right.price.package_quantity
+    || Date.parse(right.price.checked_at) - Date.parse(left.price.checked_at)
+    || left.price.price - right.price.price || left.price.product_url.localeCompare(right.price.product_url));
+  const selected = candidates[0];
+  return selected ? { price: selected.price, match: "group",
+    actualSpecification: formatMaterialSpecification(selected.material), preferredSpecification,
+    explanation: "Günstigster Grundpreis der Materialgruppe" } : unavailable;
 }

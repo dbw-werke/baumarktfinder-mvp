@@ -5,7 +5,7 @@ import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createShopReader, STORE_IDS, productUrl } from "./shop-reader/shops.mjs";
 import { buildStandard, filterCrossStorePriceOutliers, normalize } from "./shop-reader/product-standardizer.mjs";
-import { findStoreProduct } from "./shop-reader/product-alternatives.mjs";
+import { findStoreProduct, groupCanonicalMaterials } from "./shop-reader/product-alternatives.mjs";
 
 export function createRepository(client) {
   return {
@@ -59,17 +59,22 @@ export async function updateMaterial(material, { repository, reader, stores = ST
       const result = await findStoreProduct(material, { storeId, repository, reader, canonicalMaterials,
         candidateUrls: candidateUrls[storeId] || [], candidateUrlsByMaterial });
       row.attempts = result.attempts;
+      row.errors = result.errors;
       row.reader_products_found = result.attempts.reduce((total, attempt) => total + (attempt.reader_products_found || 0), 0);
       if (!result.product) {
-        row.status = "no-exact-verified-offer"; row.errors = result.errors;
+        row.status = "no-exact-verified-offer";
         row.rejection_reason = [...new Set(result.attempts.flatMap((attempt) => [attempt.rejection_reason, ...(attempt.products || []).map((product) => product.rejection_reason)]).filter(Boolean))].join("; ") || "no-compatible-verified-offer";
       } else {
-        candidates.push({ store: storeId, price: result.product.price, ...result, row }); row.status = "candidate";
-        row.matched_product = result.product.name;
-        row.match_score = result.product.matchScore; row.detected_family = result.product.matchEvidence.detected_family;
-        row.observed_specs = result.product.matchEvidence.observed_specs;
-        row.package_size = { quantity: result.product.packageQuantity, unit: result.product.unit, specs: result.actualMaterial.specs };
-        row.package_price = result.product.price; row.product_url = result.product.url;
+        for (const [index, verified] of (result.verifiedOffers || [result]).entries()) {
+          const observation = index === 0 ? row : { ...row };
+          if (index > 0) report.stores.push(observation);
+          candidates.push({ store: storeId, price: verified.product.price, ...verified, row: observation }); observation.status = "candidate";
+          observation.matched_product = verified.product.name;
+          observation.match_score = verified.product.matchScore; observation.detected_family = verified.product.matchEvidence.detected_family;
+          observation.observed_specs = verified.product.matchEvidence.observed_specs;
+          observation.package_size = { quantity: verified.product.packageQuantity, unit: verified.product.unit, specs: verified.actualMaterial.specs };
+          observation.package_price = verified.product.price; observation.product_url = verified.product.url;
+        }
       }
     } catch (error) {
       row.status = error.code || "collection-error";
@@ -133,7 +138,7 @@ export function summarizeReport(report) {
   // A missing compatible product is normal. Access, transport and mapping failures
   // must remain failures even when another retailer returned a valid offer.
   const collectionFailed = (row) => Boolean(row.error) || row.status === "invalid-observation"
-    || (row.status === "no-exact-verified-offer" && row.errors?.some((error) => error.code !== "not-found"));
+    || row.errors?.some((error) => error.code !== "not-found");
   report.verified = rows.filter(verified).length;
   report.write_failures = rows.filter((row) => row.status === "save-failed").length;
   report.collection_failures = rows.filter(collectionFailed).length;
@@ -162,7 +167,7 @@ export async function main(args = process.argv.slice(2), { repositoryFactory = d
     let materials = canonicalMaterials;
     const query = normalize(options.query);
     if (query && query !== "all") materials = materials.filter((m) => normalize(`${m.name} ${m.slug} ${m.product_family}`).includes(query));
-    materials = materials.slice(0, options.limit);
+    materials = groupCanonicalMaterials(materials).slice(0, options.limit);
     if (!materials.length) throw Object.assign(new Error("No active canonical materials matched."), { code: "no-materials" });
     const candidateUrls = options.candidatesFile ? JSON.parse(await readFile(options.candidatesFile, "utf8")) : {};
     const reader = readerFactory();

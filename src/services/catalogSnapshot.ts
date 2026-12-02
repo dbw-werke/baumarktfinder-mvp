@@ -2,8 +2,7 @@ import snapshot from "../data/verified-catalog-snapshot.json";
 import manual from "../data/manual-prices.json";
 import definitions from "../../supabase/canonical-materials.json";
 import retiredMaterials from "../data/retired-materials.json";
-import { validateStorePrice, type StorePrice } from "./prices";
-import { preferPrice } from "../lib/requestedProducts";
+import { storeProductKey, validateStorePrice, type StorePrice } from "./prices";
 
 type SnapshotData = {
   version: number;
@@ -32,7 +31,7 @@ export function filterCatalogSnapshot(data: SnapshotData, storeIds: readonly str
     if (stableJson(row.canonical_specs) !== stableJson(material.specs) || row.unit !== material.base_unit || row.package_quantity !== material.package_quantity) continue;
     const price = validateStorePrice(row, row.material_id, storeIds, now);
     if (!price) continue;
-    const key = `${price.material_id}:${price.store_id}`, previous = prices.get(key);
+    const key = storeProductKey(price), previous = prices.get(key);
     if (!previous || Date.parse(price.checked_at) > Date.parse(previous.checked_at)) prices.set(key, price);
   }
   return [...prices.values()];
@@ -42,8 +41,9 @@ export function filterCatalogSnapshot(data: SnapshotData, storeIds: readonly str
 export function getCatalogSnapshot(storeIds: readonly string[]): StorePrice[] {
   const combined = new Map<string, StorePrice>();
   for (const row of [...filterCatalogSnapshot(snapshot, storeIds), ...filterCatalogSnapshot(manual, storeIds)]) {
-    const key = `${row.material_id}:${row.store_id}`, previous = combined.get(key);
-    if (preferPrice(row, previous) || row.checked_at === previous?.checked_at) combined.set(key, row);
+    const key = storeProductKey(row), previous = combined.get(key);
+    if (!previous || Date.parse(row.checked_at) > Date.parse(previous.checked_at)
+      || (row.checked_at === previous.checked_at && row.price >= previous.price)) combined.set(key, row);
   }
   return [...combined.values()];
 }

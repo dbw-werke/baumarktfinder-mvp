@@ -8,6 +8,12 @@ export type StorePrice = {
   price_scope: "chain"; availability: string | null;
 };
 export type PriceFreshness = "fresh" | "cached" | "stale";
+
+/** Observations of one actual article replace each other, not other valid offers. */
+export function storeProductKey(price: Pick<StorePrice, "material_id" | "store_id" | "product_url">): string {
+  const url = new URL(price.product_url);
+  return `${price.store_id}:${price.material_id}:${url.origin}${url.pathname.replace(/\/$/, "")}`;
+}
 const HOSTS: Record<string, string> = {
   obi: "obi.de", bauhaus: "bauhaus.info", hornbach: "hornbach.de", toom: "toom.de",
   hagebau: "hagebau.de", globus: "globus-baumarkt.de", hellweg: "hellweg.de",

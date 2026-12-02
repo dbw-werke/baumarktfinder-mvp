@@ -134,7 +134,7 @@ export function createObiLookup({ seedProducts = [], cacheFile = null, reader = 
       selectedProduct:result.offer,requestedFamily:result.intent.family,requestedSpecs:result.intent.requestedSpecs,
       cacheStatus,cacheUpdated:cacheStatus==='updated',retrieval,verificationStatus:result.offer ? 'verified' : 'unverified',source:result.offer?.source ?? null,errors:failure};
     logger(diagnostics);
-    return {offer:result.offer,normalizedQuery,cacheStatus,diagnostics,
+    return {offer:result.offer,products:pool(),normalizedQuery,cacheStatus,diagnostics,
       warning:failure.length && cacheStatus!=='updated' ? result.offer ? 'OBI konnte nicht neu gelesen werden. Das letzte geprüfte Angebot bleibt mit seinem Prüfdatum sichtbar.' : 'OBI liefert derzeit keinen verifizierbaren Preis. Die Abrufursache wurde protokolliert.' : result.offer ? null : 'Für diese OBI-Suche wurde kein technisch passendes Angebot mit belegtem Packungspreis gefunden.'};
   }
   return {async lookup(query,{force=false}={}) {

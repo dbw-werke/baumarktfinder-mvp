@@ -167,14 +167,27 @@ export function createShopReader({ http = createPoliteFetcher(), maxProductPages
     })());
     return sitemapCache.get(storeId);
   }
-  return { readProduct, async searchShop(storeId, query, { mappedUrl, candidateUrls = [] } = {}) {
+  return { readProduct, async searchShop(storeId, query, { mappedUrl, candidateUrls = [], allowDiscovery = true } = {}) {
     const shop = SHOPS[storeId]; if (!shop) throw new CollectionError("unknown-store");
     const products = [], errors = [], seen = new Set();
     async function collect(url) { if (seen.has(url)) return; seen.add(url);
       try { products.push(...await readProduct(storeId, url)); }
-      catch (error) { errors.push({ code: error.code || "network-error", url }); if (["blocked", "robots-unavailable"].includes(error.code)) throw error; }
+      catch (error) { errors.push({ code: error.code || "network-error", url });
+        if (["blocked", "robots-unavailable"].includes(error.code)
+          || (!allowDiscovery && ["robots-disallowed", "retry-after"].includes(error.code))) throw error; }
     }
     // Mapped products are always refreshed directly, and must pass matching again in the updater.
+    if (!allowDiscovery) {
+      try {
+        if (mappedUrl) await collect(mappedUrl);
+        for (const url of candidateUrls.slice(0, maxProductPages)) await collect(url);
+      } catch (error) {
+        // Return observations gathered before a denial; the caller records the error
+        // and stops this retailer without discarding independently verified products.
+        if (!products.length) throw error;
+      }
+      return { store: storeId, products, errors, discovery: "mapping" };
+    }
     if (mappedUrl) { await collect(mappedUrl); if (products.length) return { store: storeId, products, errors, discovery: "mapping" }; }
     for (const url of candidateUrls.slice(0, maxProductPages)) await collect(url);
     if (products.length) return { store: storeId, products, errors, discovery: "provided-candidate" };

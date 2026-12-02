@@ -1,15 +1,17 @@
 import { resolve } from "node:path";
-import { createObiLookup } from "../../scripts/shop-reader/obi-lookup.mjs";
+import { createObiLookup, selectObiOffer } from "../../scripts/shop-reader/obi-lookup.mjs";
 import { obiSupabaseStorage } from "../../scripts/shop-reader/obi-storage.mjs";
+import { buildStandard, chooseNormalizedProduct } from "../../scripts/shop-reader/product-standardizer.mjs";
 import manual from "../data/manual-prices.json";
 import automatic from "../data/verified-catalog-snapshot.json";
 import generic from "../data/obi-verified-products.json";
 import { getCatalogSnapshot } from "../services/catalogSnapshot";
+import { validateStorePrice, type StorePrice } from "../services/prices";
 import { validateObiOffer } from "./obi-offer";
 import { bundledMaterialCatalog } from "../services/materialSuggestions";
 import { resolveMvpPreferredMaterial } from "./toomIntent";
 import { selectChainOffer } from "./productComparison";
-import { productPurposeConflict } from "./productCompatibility.mjs";
+import { getMaterialGroupKey } from "./productCompatibility.mjs";
 
 const sourceRows = [...manual.prices, ...automatic.prices] as Record<string, unknown>[];
 export const obiSeedProducts = [...getCatalogSnapshot(["obi"]).map(row => ({
@@ -29,18 +31,37 @@ export async function lookupObi(query: string) {
   const catalog = bundledMaterialCatalog();
   const material = resolveMvpPreferredMaterial(catalog, query);
   const result = await service.lookup(material?.name ?? query);
-  let dynamic = validateObiOffer(result.offer);
-  // Film comparisons need the catalogue's verified sd/thickness and complete roll metadata.
-  if (material && ["dampfbremse", "pe-folie"].includes(material.product_family)) dynamic = null;
-  if (material?.product_family === "super-haftgrund" && dynamic && productPurposeConflict(material, dynamic)) dynamic = null;
-  if (material?.product_family === "vario" && dynamic && (dynamic.unit !== "kg" || dynamic.package_quantity !== 25
-    || !/\brigips\b/i.test(dynamic.product_name) || !/\bvario\b/i.test(dynamic.product_name) || /hydro/i.test(dynamic.product_name))) dynamic = null;
-  const selected = material ? selectChainOffer(material, getCatalogSnapshot(["obi"]), catalog.map(row => row.material), "obi") : null;
-  const price = selected?.price;
-  // A stale generic cache must never displace today's verified canonical/manual observation.
-  const offer = price && (selected.requestedProduct || !dynamic || Date.parse(price.checked_at) >= Date.parse(dynamic.checked_at))
-    ? validateObiOffer({ ...price, actual_size: selected.actualSpecification, family: material?.product_family, match_score: 100 })
-    : dynamic;
+  let offer = validateObiOffer(result.offer);
+  if (material) {
+    const group = getMaterialGroupKey(material);
+    const offers: StorePrice[] = getCatalogSnapshot(["obi"]);
+    // Canonical searches must rank every verified cached SKU by the same material-group
+    // rules, not let the generic lookup's preferred pack override the cheapest base price.
+    const products = result.products.flatMap(raw => {
+      const checked = selectObiOffer(typeof raw.name === "string" ? raw.name : "", [raw]);
+      if (!checked.offer || !checked.product) return [];
+      const product = checked.product as Record<string, unknown>;
+      return [{ ...product, originalPriceSource: product.priceSource,
+        priceSource: product.priceSource === "obi-rendered-product" ? "retailer-product-state" : product.priceSource }];
+    });
+    for (const { material: actual } of catalog) {
+      if (!group || getMaterialGroupKey(actual) !== group) continue;
+      const standard = buildStandard(actual);
+      if (!standard) continue;
+      for (const candidate of products) {
+        const product = chooseNormalizedProduct([candidate], standard);
+        if (!product) continue;
+        const price = validateStorePrice({ material_id: actual.id, store_id: "obi", product_name: product.name, product_url: product.url,
+          price: product.price, unit_price: null, package_quantity: product.packageQuantity, unit: product.unit,
+          currency: "EUR", checked_at: product.retrievedAt, source: candidate.originalPriceSource === "manual-admin-verification" ? "manual" : "automatic",
+          verified: true, price_scope: "chain", availability: product.availability ?? null }, actual.id, ["obi"]);
+        if (price) offers.push(price);
+      }
+    }
+    const selected = selectChainOffer(material, offers, catalog.map(row => row.material), "obi");
+    offer = selected.price ? validateObiOffer({ ...selected.price, actual_size: selected.actualSpecification,
+      family: material.product_family, match_score: 100 }) : null;
+  }
   return { offer, normalizedQuery: result.normalizedQuery,
     cacheStatus: result.cacheStatus, warning: result.warning };
 }

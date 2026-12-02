@@ -6,6 +6,7 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 import { createShopReader, STORE_IDS, productUrl } from "./shop-reader/shops.mjs";
 import { buildStandard, productMatchesStandard } from "./shop-reader/product-standardizer.mjs";
 import { updateMaterial } from "./update-store-prices.mjs";
+import { groupCanonicalMaterials } from "./shop-reader/product-alternatives.mjs";
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const outputPath = resolve(projectRoot, "src/data/verified-catalog-snapshot.json");
@@ -72,7 +73,7 @@ export async function collectSnapshotObservations(definitions, { reader, previou
   } };
   const repository = { mapping: async (materialId, storeId) => mappings.prices?.find((row) => row.material_id === materialId && row.store_id === storeId)?.product_url };
   const canonicalMaterials = definitions.map((definition) => ({ ...definition, id: canonicalId(definition.slug) }));
-  for (const definition of definitions.filter((material) => slugs.includes(material.slug))) {
+  for (const definition of groupCanonicalMaterials(definitions.filter((material) => slugs.includes(material.slug)))) {
     const material = { ...definition, id: canonicalId(definition.slug) };
     const report = await updateMaterial(material, { reader: recordingReader, repository, stores, dryRun: true, canonicalMaterials,
       candidateUrls: candidateUrlsByMaterial[material.slug] || candidateUrlsByMaterial[material.id] || {}, candidateUrlsByMaterial, log });

@@ -80,6 +80,26 @@ function identitySpecs(specs, unit) {
       ["required_terms", "excluded_terms"].includes(key) && Array.isArray(value) ? [...new Set(value.map(normalized))].sort() : stable(value)]));
 }
 
+/** Package sizes share a comparison group; technical specifications never do. */
+export function getMaterialGroupKey(material) {
+  if (!hasComparableSpecification(material)) return null;
+  const family = comparisonFamily(material.product_family);
+  const specs = material.specs;
+  const identity = Object.fromEntries(Object.entries(specs)
+    .filter(([key]) => !sizeFields[material.base_unit].includes(key)
+      && !["min_package_price", "max_package_price", "required_terms", "excluded_terms"].includes(key))
+    .map(([key, value]) => [key, stable(value)]));
+  if (family === "trennwandband") identity.type = comparisonFamily(specs.type);
+  // Some older definitions record product properties only in their matching terms.
+  // Keep those requirements while ignoring brand/search vocabulary and quantities.
+  const property = /^(nut|feder|selbstklebend|ueberstreichbar|feingewinde|grobgewinde|folienlasche|hydro|konzentrat|einkomponent|2k|b2|neutral|acetat|essig|wasserfest)$/;
+  for (const field of ["required_terms", "excluded_terms"]) {
+    const terms = [...new Set((specs[field] ?? []).map(normalized).filter(term => property.test(term)))].sort();
+    if (terms.length) identity[field] = terms;
+  }
+  return JSON.stringify([family, material.base_unit, stable(identity)]);
+}
+
 /** Reject inconsistent package metadata before considering any alternative. */
 export function hasComparableSpecification(material) {
   if (!material || typeof material.product_family !== "string" || !material.product_family.trim()

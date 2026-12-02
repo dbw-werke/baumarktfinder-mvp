@@ -1,5 +1,5 @@
 import { filterCatalogSnapshot } from "./catalogSnapshot";
-import type { StorePrice } from "./prices";
+import { storeProductKey, type StorePrice } from "./prices";
 
 const source = "https://raw.githubusercontent.com/dbw-werke/baumarktfinder-mvp/main/src/data/toom-published-prices.json";
 const ttl = 5 * 60_000;
@@ -20,10 +20,10 @@ export function createPublishedToomReader(fetcher: typeof fetch = fetch, now = D
         if (!data || !Array.isArray(data.prices) || data.prices.length > 2000) return prices;
         const valid = filterCatalogSnapshot(data, ["toom"], now());
         if (valid.length) {
-          const merged = new Map(prices.map(row => [row.material_id, row]));
+          const merged = new Map(prices.map(row => [storeProductKey(row), row]));
           for (const row of valid) {
-            const old = merged.get(row.material_id);
-            if (!old || Date.parse(row.checked_at) > Date.parse(old.checked_at)) merged.set(row.material_id, row);
+            const key = storeProductKey(row), old = merged.get(key);
+            if (!old || Date.parse(row.checked_at) > Date.parse(old.checked_at)) merged.set(key, row);
           }
           prices = [...merged.values()];
         }

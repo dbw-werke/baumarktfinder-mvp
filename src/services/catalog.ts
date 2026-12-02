@@ -1,8 +1,7 @@
 import { supabase } from "../lib/supabase";
 import { isChainId, type ChainId } from "../lib/stores";
-import { validateStorePrice, type StorePrice } from "./prices";
+import { storeProductKey, validateStorePrice, type StorePrice } from "./prices";
 import { getCatalogSnapshot } from "./catalogSnapshot";
-import { preferPrice } from "../lib/requestedProducts";
 
 export type StoreCatalogResult = { offers: StorePrice[]; error: string | null };
 export type GroupedCatalogOffers = Map<ChainId, Map<string, StorePrice>>;
@@ -11,7 +10,7 @@ const PAGE_SIZE = 250;
 const MAX_ROWS = 2000;
 const COLUMNS = "material_id,store_id,product_name,product_url,price,unit_price,unit,package_quantity,currency,checked_at,source,price_scope,availability,verified";
 
-/** Groups already validated offers by chain AND canonical material; never by product title. */
+/** Preserve every actual article; only newer observations of the same article replace it. */
 export function groupCatalogOffers(offers: readonly StorePrice[]): GroupedCatalogOffers {
   const grouped: GroupedCatalogOffers = new Map();
   for (const offer of offers) {
@@ -22,8 +21,9 @@ export function groupCatalogOffers(offers: readonly StorePrice[]): GroupedCatalo
     const valid = validateStorePrice({ ...offer, verified: true }, offer.material_id, [offer.store_id]);
     if (!valid) continue;
     const materials = grouped.get(offer.store_id) ?? new Map<string, StorePrice>();
-    const previous = materials.get(offer.material_id);
-    if (preferPrice(valid, previous)) materials.set(offer.material_id, valid);
+    const key = storeProductKey(valid), previous = materials.get(key);
+    if (!previous || Date.parse(valid.checked_at) > Date.parse(previous.checked_at)
+      || (valid.checked_at === previous.checked_at && valid.price >= previous.price)) materials.set(key, valid);
     grouped.set(offer.store_id, materials);
   }
   return grouped;
@@ -34,8 +34,7 @@ function flatten(grouped: GroupedCatalogOffers): StorePrice[] {
 }
 
 export function mergeCatalogSources(chains: ChainId[], databaseOffers: StorePrice[], localOffers: readonly StorePrice[], message: string | null): StoreCatalogResult {
-  // Both sources are verified observations. Chain + actual material ID is the key;
-  // Explicit screenshot corrections win; otherwise newest checked_at wins.
+  // Keep different products and packs available for the group price comparison.
   const offers = flatten(groupCatalogOffers([...databaseOffers, ...localOffers.filter((offer) => chains.includes(offer.store_id as ChainId))])).slice(0, MAX_ROWS);
   const usedSnapshot = offers.some((offer) => !databaseOffers.some((database) => database.material_id === offer.material_id && database.store_id === offer.store_id && database.checked_at === offer.checked_at));
   return { offers, error: message && usedSnapshot

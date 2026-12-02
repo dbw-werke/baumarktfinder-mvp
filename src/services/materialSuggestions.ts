@@ -2,6 +2,7 @@ import { supabase } from "../lib/supabase";
 import definitions from "../../supabase/canonical-materials.json";
 import snapshot from "../data/verified-catalog-snapshot.json";
 import { getMaterialOptionLabel, getMaterialSearchTerms } from "../lib/materialSearch.mjs";
+import { getMaterialGroupKey } from "../lib/productCompatibility.mjs";
 import retiredMaterials from "../data/retired-materials.json";
 
 export type BaseUnit = "kg" | "l" | "m" | "m2" | "piece";
@@ -94,6 +95,7 @@ export function searchMaterialCatalog(items: CachedMaterial[], input: string): M
   const query = normalizeMaterialSearch(input).slice(0, 160);
   if (!query) return [];
   const queryTokens = query.split(" ");
+  const groups = new Set<string>();
   return items.filter(({ material }) => material.active && material.canonical_version >= 1 && !isRetiredComparisonMaterial(material))
     .map(({ material, aliases }) => {
       // Keep these corrected search aliases usable with an older database catalogue.
@@ -114,6 +116,12 @@ export function searchMaterialCatalog(items: CachedMaterial[], input: string): M
       return { material, score };
     }).filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score || (a.material.suggestion_label ?? a.material.name).localeCompare(b.material.suggestion_label ?? b.material.name, "de"))
+    .filter(({ material }) => {
+      const key = getMaterialGroupKey(material) ?? material.id;
+      if (groups.has(key)) return false;
+      groups.add(key);
+      return true;
+    })
     .slice(0, 10).map(({ material }) => ({
       id: material.id, label: material.suggestion_label || material.name, name: material.name,
       store_search_term: material.store_search_term, base_unit: material.base_unit,

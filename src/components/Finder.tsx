@@ -23,6 +23,7 @@ import { CHAINS, type Coordinates, type ChainId } from "../lib/stores";
 import { getStoreUrl } from "../lib/resolver";
 import { resolveMvpPreferredMaterial, withMvpMaterialMetadata } from "../lib/toomIntent";
 import { getMaterialOptionLabel } from "../lib/materialSearch.mjs";
+import { getMaterialGroupOptions } from "../lib/productComparison";
 
 type SearchResult = NearbyResult & { offers: StorePrice[]; observedAt: number; materials: MaterialRow[]; obiOffer?: ObiOffer | null; obiMaterialId?: string | null };
 const POPULAR_MATERIALS = ["Rigips", "Dämmung", "Rotband", "Acryl", "Tiefengrund"];
@@ -150,7 +151,7 @@ export default function Finder() {
     return (closestBranch(stores, a.store_id)?.distanceMeters ?? Infinity) - (closestBranch(stores, b.store_id)?.distanceMeters ?? Infinity) || a.product_name.localeCompare(b.product_name, "de");
   });
   function browseChain(id: ChainId) { setChain(id); setOfferLimit(24); document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
-  const comparisonExplanation = comparisonMaterial ? "Je Händler zuerst die Wunschgröße, sonst die nächste geprüfte, passende Größe. Der große Preis gilt immer für die tatsächlich gezeigte Packung." : result?.obiOffer ? `OBI-Angebot für „${comparisonQuery}“. Die Karte zeigt die tatsächliche Ausführung. Für weitere Händler kannst du eine Vergleichsgröße wählen.` : `Für „${comparisonQuery}“ ist die Ausführung noch nicht eindeutig. Wähle das gewünschte Produkt, um geprüfte Preise zu vergleichen.`;
+  const comparisonExplanation = comparisonMaterial ? "Je Händler das technisch passende Angebot mit dem günstigsten Grundpreis. Der große Preis gilt immer für die tatsächlich gezeigte Packung." : result?.obiOffer ? `OBI-Angebot für „${comparisonQuery}“. Die Karte zeigt die tatsächliche Ausführung. Für weitere Händler kannst du eine Vergleichsgröße wählen.` : `Für „${comparisonQuery}“ ist die Ausführung noch nicht eindeutig. Wähle das gewünschte Produkt, um geprüfte Preise zu vergleichen.`;
 
   return <main className="site">
     <div className="firstView">
@@ -193,7 +194,7 @@ export default function Finder() {
             if (material) { const item = { ...material, label: getMaterialOptionLabel(material) }; setSelectedMaterial(item); setProduct(item.label); setSuggestions([]); }
           }}>
             <option value="" disabled>Bitte genaue Ausführung wählen</option>
-            {result.materials.map((item) => <option key={item.id} value={item.id}>{getMaterialOptionLabel(item)}</option>)}
+            {getMaterialGroupOptions(result.materials, comparisonMaterial?.id).map((item) => <option key={item.id} value={item.id}>{getMaterialOptionLabel(item)}</option>)}
           </select>
           <p className="comparisonExplanation">{comparisonExplanation}</p>
           <details className="comparisonInfo"><summary>Info zum Preisvergleich</summary><p>{comparisonExplanation}</p></details>
