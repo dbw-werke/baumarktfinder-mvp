@@ -41,7 +41,8 @@ export function validateStorePrice(row: Record<string, unknown>, materialId: str
   const unitPrice = Math.round((row.price / row.package_quantity) * 100) / 100;
   if (row.unit_price !== null && row.unit_price !== undefined && (typeof row.unit_price !== "number" || Math.abs(row.unit_price - unitPrice) > 0.011)) return null;
   return { material_id: materialId, store_id: row.store_id, product_name: row.product_name.trim(), product_url: row.product_url,
-    price: row.price, unit_price: unitPrice, unit: row.unit as BaseUnit, package_quantity: row.package_quantity,
+    price: row.price, unit_price: row.store_id === "bauhaus" ? row.price / row.package_quantity : unitPrice,
+    unit: row.unit as BaseUnit, package_quantity: row.package_quantity,
     currency: "EUR", checked_at: row.checked_at, source: row.source as StorePrice["source"], price_scope: "chain",
     availability: typeof row.availability === "string" ? row.availability : null };
 }

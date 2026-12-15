@@ -9,7 +9,8 @@ type SnapshotData = {
   canonical_material_ids: Record<string, string>;
   prices: unknown[];
 };
-const canonicalMaterials = new Map(definitions.map((material) => [material.slug, material]));
+const canonicalMaterials = new Map([...definitions, ...manual.bauhaus_variants.map(row => row.material)]
+  .map(material => [material.slug, material] as const));
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function stableJson(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(stableJson).join(",")}]`;
@@ -26,6 +27,7 @@ export function filterCatalogSnapshot(data: SnapshotData, storeIds: readonly str
     const row = entry as Record<string, unknown>;
     if (typeof row.canonical_slug !== "string" || typeof row.material_id !== "string" || !uuid.test(row.material_id)) continue;
     if (Object.hasOwn(retiredMaterials, row.canonical_slug)) continue;
+    if (row.canonical_slug.startsWith("bauhaus-") && row.store_id !== "bauhaus") continue;
     const material = canonicalMaterials.get(row.canonical_slug);
     if (!material || data.canonical_material_ids[material.slug] !== row.material_id || row.canonical_version !== material.canonical_version) continue;
     if (stableJson(row.canonical_specs) !== stableJson(material.specs) || row.unit !== material.base_unit || row.package_quantity !== material.package_quantity) continue;

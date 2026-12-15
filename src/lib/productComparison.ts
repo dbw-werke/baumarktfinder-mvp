@@ -1,5 +1,6 @@
 import definitions from "../../supabase/canonical-materials.json";
 import snapshot from "../data/verified-catalog-snapshot.json";
+import manual from "../data/manual-prices.json";
 import type { BaseUnit } from "../services/materialSuggestions";
 import { getPriceFreshness, validateStorePrice, type StorePrice } from "../services/prices";
 import { getMaterialGroupKey, getVariantDistance, hasComparableSpecification, productPurposeConflict } from "./productCompatibility.mjs";
@@ -27,6 +28,14 @@ export type ChainOfferSelection = {
   specificationWarning?: string;
   requestedProduct?: boolean;
 };
+
+// These retail packs are offers, never extra choices in the material selector.
+const bauhausPacks = manual.bauhaus_variants.map(({ material, target_slug, warning }) => ({
+  material: { ...material, base_unit: material.base_unit as BaseUnit,
+    id: (manual.canonical_material_ids as Record<string, string>)[material.slug] },
+  targetGroup: getMaterialGroupKey(definitions.find(row => row.slug === target_slug)),
+  warning,
+}));
 
 /** One existing option per group; retain an explicit selection and all offer metadata. */
 export function getMaterialGroupOptions<T extends CanonicalMaterial>(materials: readonly T[], selectedId?: string): T[] {
@@ -93,6 +102,7 @@ export function selectChainOffer(target: CanonicalMaterial, offers: readonly Sto
     byId.set(material.id, material);
   }
   for (const id of duplicateIds) byId.delete(id);
+  if (chain === "bauhaus") for (const { material } of bauhausPacks) byId.set(material.id, material);
   const preferred = byId.get(target.id);
   if (!preferred || target.canonical_version !== preferred.canonical_version
     || getMaterialGroupKey(preferred) !== targetGroup || getVariantDistance(target, preferred) !== 0) return unavailable;
@@ -116,9 +126,19 @@ export function selectChainOffer(target: CanonicalMaterial, offers: readonly Sto
   }
   const freshnessOrder = { fresh: 0, cached: 0, stale: 1 };
   const now = Date.now();
-  const candidates = [...latest.values()].flatMap((price) => {
+  const candidates = [...latest.values()].flatMap<{ price: StorePrice; material: CanonicalMaterial; warning: string | null }>((price) => {
     const material = byId.get(price.material_id)!;
     if (/^(?:OutOfStock|Discontinued|SoldOut)$/i.test((price.availability ?? "").split("/").pop()!)) return [];
+    if (chain === "bauhaus") {
+      const pack = bauhausPacks.find(row => row.material.id === material.id);
+      if (pack?.warning && pack.targetGroup === targetGroup) return [{ price, material, warning: pack.warning }];
+      // The submitted 125 mm hanger is explicitly for CD60/27. The two
+      // existing search aliases must also find the same 100-piece carton.
+      if (material.slug === "bauhaus-25590054-v1" && preferred.slug === "direktabhaenger-cd-125-1-v1")
+        return [{ price, material, warning: null }];
+      if (preferred.slug === "rigips-vario-25kg-v1" && material.slug === "knauf-uniflott-25kg-v1"
+        && /\/p\/13873894\/?$/.test(price.product_url)) return [{ price, material, warning: null }];
+    }
     // Legacy CD-hanger metadata omitted the section. The user's verified TOOM SKU
     // remains the same product when the hourly reader returns its shorter title.
     // Evidence: docs/evidence/profiles-bands-hangers-20261017.json (3153733).
@@ -130,14 +150,16 @@ export function selectChainOffer(target: CanonicalMaterial, offers: readonly Sto
       && preferred.specs.profile === "cd60/27" && material.specs.profile === "cd"
       && (/\bcd(?:[ -]?profil[e]?)?\s*60\s*(?:mm)?\s*\/\s*27\s*(?:mm)?\b/i.test(price.product_name) || verifiedToomHanger);
     const comparable = confirmedCdSection ? { ...material, specs: { ...material.specs, profile: "cd60/27" } } : material;
-    return getMaterialGroupKey(comparable) === targetGroup ? [{ price, material }] : [];
+    return getMaterialGroupKey(comparable) === targetGroup ? [{ price, material, warning: null }] : [];
   }).sort((left, right) => freshnessOrder[getPriceFreshness(left.price.checked_at, now)] - freshnessOrder[getPriceFreshness(right.price.checked_at, now)]
+    || Number(Boolean(left.warning)) - Number(Boolean(right.warning))
     // Compare unrounded base prices; rounded display values must not select the wrong pack.
     || left.price.price / left.price.package_quantity - right.price.price / right.price.package_quantity
     || Date.parse(right.price.checked_at) - Date.parse(left.price.checked_at)
     || left.price.price - right.price.price || left.price.product_url.localeCompare(right.price.product_url));
   const selected = candidates[0];
-  return selected ? { price: selected.price, match: "group",
+  return selected ? { price: selected.price, match: selected.warning ? "alternative" : "group",
+    ...(selected.warning ? { specificationWarning: selected.warning } : {}),
     actualSpecification: formatMaterialSpecification(selected.material), preferredSpecification,
-    explanation: "Günstigster Grundpreis der Materialgruppe" } : unavailable;
+    explanation: selected.warning ?? "Günstigster Grundpreis der Materialgruppe" } : unavailable;
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-10-21T12:05:08.703Z",
+  "generated_at": "2026-12-15T09:41:59.819Z",
   "canonical_material_ids": {
     "gipskarton-standard-12-5-1200-600-v1": "4a544080-5b47-920c-c3e2-4a5a9b879b2e",
     "gipskarton-standard-12-5-2000-1250-v1": "2d750efa-4af5-e9b4-5416-89678194f058",
@@ -80,10 +80,29 @@
     "pu-schaum-1k-b2-genius-champagner-750ml-v1": "322f8d06-4b24-234f-4ccf-3a98906565d8",
     "schleifpapier-sortiment-230-280-15-v1": "2605d0b0-4619-a02e-eaa7-fda5c33ab40c",
     "pu-schaum-1k-300ml-v1": "658b9cf7-69e0-1144-5917-3ee8b8f4195d",
-    "armierungsgewebe-1000-25000-v1": "0f28b52e-3469-b623-648a-b89405f56fd6"
+    "armierungsgewebe-1000-25000-v1": "0f28b52e-3469-b623-648a-b89405f56fd6",
+    "bauhaus-13866667-v1": "12ea4272-6343-5fd9-f546-887468870b0b",
+    "bauhaus-20139300-v1": "cb2b25d7-a919-0d8c-fa70-78c176dd7b0a",
+    "bauhaus-22796482-v1": "84c73bd6-b330-faa4-057d-103c5bc03505",
+    "bauhaus-20664699-v1": "1ccfc60f-75ad-c669-f895-5b043292aff8",
+    "bauhaus-25497836-v1": "e6cecda7-2af6-4f93-1c33-97a360393225",
+    "bauhaus-13934018-v1": "9cc1bd08-3f8d-a97f-45c8-5845bd1d7e4f",
+    "bauhaus-25590054-v1": "cea25a68-cd65-92fd-8aa4-5431e3aabb3b",
+    "bauhaus-32336461-v1": "de068e80-3562-40cd-e611-d4f8887bf2ec",
+    "bauhaus-20062886-v1": "94dd48f5-877c-c3dd-772e-dce5341196f2"
   },
   "prices": [
     {
+      "store_id": "bauhaus",
+      "external_id": "13863055",
+      "original_name": "Knauf Ansetzgips Perlfix",
+      "actual_size": "25 kg",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 10.5,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
       "material_id": "003defc8-10d9-c91c-206a-302684b9ce88",
       "canonical_slug": "knauf-perlfix-25kg-v1",
       "canonical_version": 1,
@@ -95,20 +114,16 @@
           "perlfix"
         ]
       },
-      "store_id": "bauhaus",
-      "product_name": "Knauf Ansetzgips Perlfix 25 kg",
-      "product_url": "https://www.bauhaus.info/knauf-ansetzgips-perlfix/p/13863055",
-      "price": 10.5,
+      "product_name": "Knauf Ansetzgips Perlfix, 25 kg",
+      "product_url": "https://www.bauhaus.info/trockenbaukleber/knauf-ansetzgips-perlfix/p/13863055",
       "unit_price": 0.42,
       "unit": "kg",
       "package_quantity": 25,
-      "currency": "EUR",
-      "checked_at": "2026-10-08T17:06:46.000Z",
-      "source": "manual",
+      "checked_at": "2026-12-11T00:00:00+01:00",
       "price_scope": "chain",
       "verified": true,
-      "availability": null,
       "observed_specs": {
+        "type": "ansetzgips",
         "weight_kg": 25
       }
     },
@@ -321,6 +336,16 @@
       }
     },
     {
+      "store_id": "bauhaus",
+      "external_id": "13873894",
+      "original_name": "Knauf Fugenspachtel Uniflott",
+      "actual_size": "25 kg",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 42.5,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
       "material_id": "1fc5bf38-3822-f578-7c96-34f5b4b8e68d",
       "canonical_slug": "knauf-uniflott-25kg-v1",
       "canonical_version": 1,
@@ -337,20 +362,16 @@
           "impragniert"
         ]
       },
-      "store_id": "bauhaus",
-      "product_name": "Knauf Fugenspachtel Uniflott 25 kg",
+      "product_name": "Knauf Fugenspachtel Uniflott, 25 kg",
       "product_url": "https://www.bauhaus.info/trockenbauspachtel/knauf-fugenspachtel-uniflott/p/13873894",
-      "price": 42.5,
       "unit_price": 1.7,
       "unit": "kg",
       "package_quantity": 25,
-      "currency": "EUR",
-      "checked_at": "2026-10-11T08:53:39.000Z",
-      "source": "manual",
+      "checked_at": "2026-12-11T00:00:00+01:00",
       "price_scope": "chain",
       "verified": true,
-      "availability": null,
       "observed_specs": {
+        "type": "fugenspachtel",
         "weight_kg": 25
       }
     },
@@ -525,6 +546,16 @@
       }
     },
     {
+      "store_id": "bauhaus",
+      "external_id": "13874415",
+      "original_name": "Knauf Rotband Haftputzgips",
+      "actual_size": "30 kg",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 11.5,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
       "material_id": "2b40f637-5d50-0aea-962f-94be9f528b05",
       "canonical_slug": "knauf-rotband-30kg-v1",
       "canonical_version": 1,
@@ -543,20 +574,16 @@
           "renovier"
         ]
       },
-      "store_id": "bauhaus",
-      "product_name": "Knauf Rotband Haftputzgips 30 kg",
+      "product_name": "Knauf Rotband Haftputzgips, 30 kg",
       "product_url": "https://www.bauhaus.info/gipsputze/knauf-rotband-haftputzgips/p/13874415",
-      "price": 11.5,
-      "unit_price": 0.38,
+      "unit_price": 0.38333333333333336,
       "unit": "kg",
       "package_quantity": 30,
-      "currency": "EUR",
-      "checked_at": "2026-10-11T08:53:39.000Z",
-      "source": "manual",
+      "checked_at": "2026-12-11T00:00:00+01:00",
       "price_scope": "chain",
       "verified": true,
-      "availability": null,
       "observed_specs": {
+        "type": "haftputzgips",
         "weight_kg": 30
       }
     },
@@ -3787,6 +3814,659 @@
         "type": "pu-schaum",
         "volume_l": 0.5
       }
+    },
+    {
+      "store_id": "bauhaus",
+      "external_id": "13874350",
+      "original_name": "Knauf Gipskartonplatte GKB",
+      "actual_size": "2000 × 1250 × 12,5 mm, 2,5 m²",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 11.05,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
+      "material_id": "2d750efa-4af5-e9b4-5416-89678194f058",
+      "canonical_slug": "gipskarton-standard-12-5-2000-1250-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "standard",
+        "thickness_mm": 12.5,
+        "width_mm": 1250,
+        "length_mm": 2000,
+        "area_m2": 2.5,
+        "required_terms": [
+          "gipskarton"
+        ],
+        "excluded_terms": [
+          "feuchtraum",
+          "imprägniert",
+          "impragniert",
+          "gkbi",
+          "feuerschutz"
+        ]
+      },
+      "product_name": "Knauf Gipskartonplatte GKB, 2000 × 1250 × 12,5 mm, 2,5 m²",
+      "product_url": "https://www.bauhaus.info/bauplatten/knauf-gipskartonplatte-gkb/p/13874350",
+      "unit_price": 4.42,
+      "unit": "m2",
+      "package_quantity": 2.5,
+      "checked_at": "2026-12-11T00:00:00+01:00",
+      "price_scope": "chain",
+      "verified": true,
+      "observed_specs": {
+        "type": "standard",
+        "thickness_mm": 12.5,
+        "width_mm": 1250,
+        "length_mm": 2000,
+        "area_m2": 2.5
+      }
+    },
+    {
+      "store_id": "bauhaus",
+      "external_id": "13866667",
+      "original_name": "Knauf Gipskartonplatte GKBI, imprägniert",
+      "actual_size": "2000 × 600 × 12,5 mm, 1,2 m²",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 7.65,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
+      "material_id": "12ea4272-6343-5fd9-f546-887468870b0b",
+      "canonical_slug": "bauhaus-13866667-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "feuchtraum",
+        "thickness_mm": 12.5,
+        "width_mm": 600,
+        "length_mm": 2000,
+        "area_m2": 1.2,
+        "required_terms": [
+          "feuchtraum"
+        ],
+        "excluded_terms": [
+          "feuerschutz"
+        ]
+      },
+      "product_name": "Knauf Gipskartonplatte GKBI, imprägniert, 2000 × 600 × 12,5 mm, 1,2 m²",
+      "product_url": "https://www.bauhaus.info/feuchtraumplatten/knauf-gipskartonplatte-gkbi/p/13866667",
+      "unit_price": 6.375000000000001,
+      "unit": "m2",
+      "package_quantity": 1.2,
+      "checked_at": "2026-12-11T00:00:00+01:00",
+      "price_scope": "chain",
+      "verified": true,
+      "observed_specs": {
+        "type": "feuchtraum",
+        "thickness_mm": 12.5,
+        "width_mm": 600,
+        "length_mm": 2000,
+        "area_m2": 1.2
+      }
+    },
+    {
+      "store_id": "bauhaus",
+      "external_id": "20139300",
+      "original_name": "OSB-Verlegeplatte",
+      "actual_size": "2500 × 675 × 22 mm, 1,6875 m²",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 18.21,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
+      "material_id": "cb2b25d7-a919-0d8c-fa70-78c176dd7b0a",
+      "canonical_slug": "bauhaus-20139300-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "osb3",
+        "thickness_mm": 22,
+        "width_mm": 675,
+        "length_mm": 2500,
+        "area_m2": 1.6875,
+        "required_terms": [
+          "osb",
+          "nut",
+          "feder"
+        ]
+      },
+      "product_name": "OSB-Verlegeplatte, 2500 × 675 × 22 mm, 1,6875 m²",
+      "product_url": "https://www.bauhaus.info/verlegeplatten/osb-verlegeplatte/p/20139300",
+      "unit_price": 10.791111111111112,
+      "unit": "m2",
+      "package_quantity": 1.6875,
+      "checked_at": "2026-12-11T00:00:00+01:00",
+      "price_scope": "chain",
+      "verified": true,
+      "observed_specs": {
+        "type": "osb3",
+        "thickness_mm": 22,
+        "width_mm": 675,
+        "length_mm": 2500,
+        "area_m2": 1.6875
+      }
+    },
+    {
+      "store_id": "bauhaus",
+      "external_id": "22796482",
+      "original_name": "Probau UD-Wandanschlussprofil, verzinkt",
+      "actual_size": "2000 × 28 × 27 mm",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 3.8,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
+      "material_id": "84c73bd6-b330-faa4-057d-103c5bc03505",
+      "canonical_slug": "bauhaus-22796482-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "ud",
+        "length_mm": 2000,
+        "width_mm": 28,
+        "height_mm": 27,
+        "required_terms": [
+          "ud"
+        ],
+        "excluded_terms": [
+          "cd",
+          "cw",
+          "uw"
+        ]
+      },
+      "product_name": "Probau UD-Wandanschlussprofil, verzinkt, 2000 × 28 × 27 mm",
+      "product_url": "https://www.bauhaus.info/ud-profile/probau-ud-wandanschlussprofil/p/22796482",
+      "unit_price": 1.9,
+      "unit": "m",
+      "package_quantity": 2,
+      "checked_at": "2026-12-11T00:00:00+01:00",
+      "price_scope": "chain",
+      "verified": true,
+      "observed_specs": {
+        "type": "ud",
+        "length_mm": 2000,
+        "width_mm": 28,
+        "height_mm": 27
+      }
+    },
+    {
+      "store_id": "bauhaus",
+      "external_id": "20664699",
+      "original_name": "Probau CD-Deckenprofil, Stahl",
+      "actual_size": "2600 × 60 × 27 mm",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 5.75,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
+      "material_id": "1ccfc60f-75ad-c669-f895-5b043292aff8",
+      "canonical_slug": "bauhaus-20664699-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "cd",
+        "length_mm": 2600,
+        "width_mm": 60,
+        "height_mm": 27,
+        "required_terms": [
+          "cd"
+        ],
+        "excluded_terms": [
+          "ud",
+          "cw",
+          "uw"
+        ]
+      },
+      "product_name": "Probau CD-Deckenprofil, Stahl, 2600 × 60 × 27 mm",
+      "product_url": "https://www.bauhaus.info/cd-profile/probau-cd-deckenprofil/p/20664699",
+      "unit_price": 2.2115384615384617,
+      "unit": "m",
+      "package_quantity": 2.6,
+      "checked_at": "2026-12-11T00:00:00+01:00",
+      "price_scope": "chain",
+      "verified": true,
+      "observed_specs": {
+        "type": "cd",
+        "length_mm": 2600,
+        "width_mm": 60,
+        "height_mm": 27
+      }
+    },
+    {
+      "store_id": "bauhaus",
+      "external_id": "25497836",
+      "original_name": "Trennwandband",
+      "actual_size": "10 m × 70 mm",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 5.3,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
+      "material_id": "e6cecda7-2af6-4f93-1c33-97a360393225",
+      "canonical_slug": "bauhaus-25497836-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "trennwandband",
+        "width_mm": 70,
+        "thickness_mm": 3,
+        "length_mm": 10000,
+        "required_terms": [
+          "trennwandband",
+          "selbstklebend"
+        ]
+      },
+      "product_name": "Trennwandband, 10 m × 70 mm",
+      "product_url": "https://www.bauhaus.info/trockenbaubaender/trennwandband/p/25497836",
+      "unit_price": 0.53,
+      "unit": "m",
+      "package_quantity": 10,
+      "checked_at": "2026-12-11T00:00:00+01:00",
+      "price_scope": "chain",
+      "verified": true,
+      "observed_specs": {
+        "type": "trennwandband",
+        "width_mm": 70,
+        "thickness_mm": 3,
+        "length_mm": 10000
+      }
+    },
+    {
+      "store_id": "bauhaus",
+      "external_id": "13934018",
+      "original_name": "Knauf Dichtungsband, Anthrazit",
+      "actual_size": "10 m × 50 mm",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 4.55,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
+      "material_id": "9cc1bd08-3f8d-a97f-45c8-5845bd1d7e4f",
+      "canonical_slug": "bauhaus-13934018-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "dichtungsband",
+        "width_mm": 50,
+        "thickness_mm": 3.2,
+        "length_mm": 10000,
+        "required_terms": [
+          "dichtungsband",
+          "selbstklebend"
+        ]
+      },
+      "product_name": "Knauf Dichtungsband, Anthrazit für Trockenbau, 10 m × 50 mm",
+      "product_url": "https://www.bauhaus.info/trockenbaubaender/knauf-dichtungsband/p/13934018",
+      "unit_price": 0.45499999999999996,
+      "unit": "m",
+      "package_quantity": 10,
+      "checked_at": "2026-12-11T00:00:00+01:00",
+      "price_scope": "chain",
+      "verified": true,
+      "observed_specs": {
+        "type": "dichtungsband",
+        "width_mm": 50,
+        "thickness_mm": 3.2,
+        "length_mm": 10000
+      }
+    },
+    {
+      "store_id": "bauhaus",
+      "external_id": "25590054",
+      "original_name": "Probau Direktabhänger",
+      "actual_size": "125 mm, 100 Stück",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 32.5,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
+      "material_id": "cea25a68-cd65-92fd-8aa4-5431e3aabb3b",
+      "canonical_slug": "bauhaus-25590054-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "direktabhaenger",
+        "length_mm": 125,
+        "pieces": 100,
+        "profile": "cd60/27",
+        "required_terms": [
+          "direktabhänger",
+          "60",
+          "27"
+        ]
+      },
+      "product_name": "Probau Direktabhänger für CD 60/27, 125 mm, 100 Stück",
+      "product_url": "https://www.bauhaus.info/deckenabhaenger/probau-direktabhaenger/p/25590054",
+      "unit_price": 0.325,
+      "unit": "piece",
+      "package_quantity": 100,
+      "checked_at": "2026-12-11T00:00:00+01:00",
+      "price_scope": "chain",
+      "verified": true,
+      "observed_specs": {
+        "type": "direktabhaenger",
+        "length_mm": 125,
+        "pieces": 100,
+        "profile": "cd60/27"
+      }
+    },
+    {
+      "store_id": "bauhaus",
+      "external_id": "32336461",
+      "original_name": "Knauf Feinspachtel Uniflott Finish",
+      "actual_size": "22 kg",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 36.45,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
+      "material_id": "de068e80-3562-40cd-e611-d4f8887bf2ec",
+      "canonical_slug": "bauhaus-32336461-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "fertigspachtel",
+        "weight_kg": 22,
+        "required_terms": [
+          "knauf",
+          "uniflott",
+          "finish"
+        ]
+      },
+      "product_name": "Knauf Feinspachtel Uniflott Finish, 22 kg",
+      "product_url": "https://www.bauhaus.info/trockenbauspachtel/knauf-feinspachtel-uniflott-finish/p/32336461",
+      "unit_price": 1.656818181818182,
+      "unit": "kg",
+      "package_quantity": 22,
+      "checked_at": "2026-12-11T00:00:00+01:00",
+      "price_scope": "chain",
+      "verified": true,
+      "observed_specs": {
+        "type": "fertigspachtel",
+        "weight_kg": 22
+      }
+    },
+    {
+      "store_id": "bauhaus",
+      "external_id": "20062886",
+      "original_name": "Tiefengrund LF",
+      "actual_size": "5 l",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 9.25,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
+      "material_id": "94dd48f5-877c-c3dd-772e-dce5341196f2",
+      "canonical_slug": "bauhaus-20062886-v1",
+      "canonical_version": 1,
+      "canonical_specs": {
+        "type": "tiefengrund",
+        "volume_l": 5,
+        "required_terms": [
+          "tiefengrund"
+        ],
+        "excluded_terms": [
+          "konzentrat"
+        ]
+      },
+      "product_name": "Tiefengrund LF, 5 l",
+      "product_url": "https://www.bauhaus.info/fassadengrundierungen-farbgrundierungen/tiefengrund-lf/p/20062886",
+      "unit_price": 1.85,
+      "unit": "l",
+      "package_quantity": 5,
+      "checked_at": "2026-12-11T00:00:00+01:00",
+      "price_scope": "chain",
+      "verified": true,
+      "observed_specs": {
+        "type": "tiefengrund",
+        "volume_l": 5
+      }
+    }
+  ],
+  "bauhaus_variants": [
+    {
+      "target_slug": "gipskarton-feuchtraum-12-5-2000-1250-v1",
+      "warning": null,
+      "material": {
+        "slug": "bauhaus-13866667-v1",
+        "name": "Knauf Gipskartonplatte GKBI, imprägniert, 2000 × 600 × 12,5 mm, 1,2 m²",
+        "product_family": "gipskarton",
+        "brand": null,
+        "base_unit": "m2",
+        "package_quantity": 1.2,
+        "specs": {
+          "type": "feuchtraum",
+          "thickness_mm": 12.5,
+          "width_mm": 600,
+          "length_mm": 2000,
+          "area_m2": 1.2,
+          "required_terms": [
+            "feuchtraum"
+          ],
+          "excluded_terms": [
+            "feuerschutz"
+          ]
+        },
+        "canonical_version": 1
+      }
+    },
+    {
+      "target_slug": "osb3-18-2500-675-v1",
+      "warning": "22 mm statt 18 mm Stärke – kein direkter Vergleich.",
+      "material": {
+        "slug": "bauhaus-20139300-v1",
+        "name": "OSB-Verlegeplatte, 2500 × 675 × 22 mm, 1,6875 m²",
+        "product_family": "osb",
+        "brand": null,
+        "base_unit": "m2",
+        "package_quantity": 1.6875,
+        "specs": {
+          "type": "osb3",
+          "thickness_mm": 22,
+          "width_mm": 675,
+          "length_mm": 2500,
+          "area_m2": 1.6875,
+          "required_terms": [
+            "osb",
+            "nut",
+            "feder"
+          ]
+        },
+        "canonical_version": 1
+      }
+    },
+    {
+      "target_slug": "ud28-27-3000-v1",
+      "warning": null,
+      "material": {
+        "slug": "bauhaus-22796482-v1",
+        "name": "Probau UD-Wandanschlussprofil, verzinkt, 2000 × 28 × 27 mm",
+        "product_family": "ud-profil",
+        "brand": null,
+        "base_unit": "m",
+        "package_quantity": 2,
+        "specs": {
+          "type": "ud",
+          "length_mm": 2000,
+          "width_mm": 28,
+          "height_mm": 27,
+          "required_terms": [
+            "ud"
+          ],
+          "excluded_terms": [
+            "cd",
+            "cw",
+            "uw"
+          ]
+        },
+        "canonical_version": 1
+      }
+    },
+    {
+      "target_slug": "cd60-27-3000-v1",
+      "warning": null,
+      "material": {
+        "slug": "bauhaus-20664699-v1",
+        "name": "Probau CD-Deckenprofil, Stahl, 2600 × 60 × 27 mm",
+        "product_family": "cd-profil",
+        "brand": null,
+        "base_unit": "m",
+        "package_quantity": 2.6,
+        "specs": {
+          "type": "cd",
+          "length_mm": 2600,
+          "width_mm": 60,
+          "height_mm": 27,
+          "required_terms": [
+            "cd"
+          ],
+          "excluded_terms": [
+            "ud",
+            "cw",
+            "uw"
+          ]
+        },
+        "canonical_version": 1
+      }
+    },
+    {
+      "target_slug": "trennwandband-30-3-30000-v1",
+      "warning": "70 mm statt 30 mm Breite – kein direkter Vergleich.",
+      "material": {
+        "slug": "bauhaus-25497836-v1",
+        "name": "Trennwandband, 10 m × 70 mm",
+        "product_family": "trennwandband",
+        "brand": null,
+        "base_unit": "m",
+        "package_quantity": 10,
+        "specs": {
+          "type": "trennwandband",
+          "width_mm": 70,
+          "thickness_mm": 3,
+          "length_mm": 10000,
+          "required_terms": [
+            "trennwandband",
+            "selbstklebend"
+          ]
+        },
+        "canonical_version": 1
+      }
+    },
+    {
+      "target_slug": "dichtungsband-50-3-30000-v1",
+      "warning": "3,2 mm statt 3 mm Stärke.",
+      "material": {
+        "slug": "bauhaus-13934018-v1",
+        "name": "Knauf Dichtungsband, Anthrazit für Trockenbau, 10 m × 50 mm",
+        "product_family": "dichtungsband",
+        "brand": null,
+        "base_unit": "m",
+        "package_quantity": 10,
+        "specs": {
+          "type": "dichtungsband",
+          "width_mm": 50,
+          "thickness_mm": 3.2,
+          "length_mm": 10000,
+          "required_terms": [
+            "dichtungsband",
+            "selbstklebend"
+          ]
+        },
+        "canonical_version": 1
+      }
+    },
+    {
+      "target_slug": "direktabhaenger-cd60-125-1-v1",
+      "warning": null,
+      "material": {
+        "slug": "bauhaus-25590054-v1",
+        "name": "Probau Direktabhänger für CD 60/27, 125 mm, 100 Stück",
+        "product_family": "direktabhaenger",
+        "brand": null,
+        "base_unit": "piece",
+        "package_quantity": 100,
+        "specs": {
+          "type": "direktabhaenger",
+          "length_mm": 125,
+          "pieces": 100,
+          "profile": "cd60/27",
+          "required_terms": [
+            "direktabhänger",
+            "60",
+            "27"
+          ]
+        },
+        "canonical_version": 1
+      }
+    },
+    {
+      "target_slug": "knauf-uniflott-finish-8kg-v1",
+      "warning": null,
+      "material": {
+        "slug": "bauhaus-32336461-v1",
+        "name": "Knauf Feinspachtel Uniflott Finish, 22 kg",
+        "product_family": "uniflott-finish",
+        "brand": "Knauf",
+        "base_unit": "kg",
+        "package_quantity": 22,
+        "specs": {
+          "type": "fertigspachtel",
+          "weight_kg": 22,
+          "required_terms": [
+            "knauf",
+            "uniflott",
+            "finish"
+          ]
+        },
+        "canonical_version": 1
+      }
+    },
+    {
+      "target_slug": "knauf-tiefengrund-5l-v1",
+      "warning": null,
+      "material": {
+        "slug": "bauhaus-20062886-v1",
+        "name": "Tiefengrund LF, 5 l",
+        "product_family": "tiefengrund",
+        "brand": null,
+        "base_unit": "l",
+        "package_quantity": 5,
+        "specs": {
+          "type": "tiefengrund",
+          "volume_l": 5,
+          "required_terms": [
+            "tiefengrund"
+          ],
+          "excluded_terms": [
+            "konzentrat"
+          ]
+        },
+        "canonical_version": 1
+      }
+    }
+  ],
+  "bauhaus_pending": [
+    {
+      "store_id": "bauhaus",
+      "external_id": "MP-000033011",
+      "original_name": "Protektor Nonius Unterteil 170mm Stahl Silber für Holzabhängung",
+      "actual_size": "170 mm",
+      "reference_market": "Frankfurt am Main",
+      "price_date": "2026-12-11",
+      "price": 59.9,
+      "currency": "EUR",
+      "source": "manual",
+      "availability": null,
+      "seller": "BMSC24",
+      "marketplace": true,
+      "product_url": null,
+      "search_term": "Nonius Unterteil 130 mm – CD60/27",
+      "reported_unit_price": "59,90 €/Stück laut Händler",
+      "package_quantity": null,
+      "verified": false,
+      "reason": "Holzabhängung 170 mm. Direkter Produktlink, Stückzahl und Eignung für CD 60/27 mit 130 mm nicht bestätigt."
     }
   ]
 }

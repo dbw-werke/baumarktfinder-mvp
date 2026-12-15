@@ -111,10 +111,27 @@ export async function main(args = process.argv.slice(2)) {
   catch (error) { if (error.code !== "ENOENT") throw new Error("Existing snapshot cannot be read safely; no overwrite attempted."); previous = { version: 1, prices: [] }; }
   // Previously verified manual product URLs are useful mappings, never new automatic prices.
   const manual = JSON.parse(await readFile(resolve(projectRoot, "src/data/manual-prices.json"), "utf8"));
-  const mappings = mergeCatalogSnapshot(previous, manual.prices || [], definitions);
+  const packs = manual.bauhaus_variants ?? [];
+  const allDefinitions = [...definitions, ...packs.map(pack => pack.material)];
+  const mappings = mergeCatalogSnapshot(previous, manual.prices || [], allDefinitions);
+  // Retain the supplied product URL even if the shop's abbreviated title
+  // lacks measurements. Each new observation still requires an exact match.
+  const bauhausLinks = (manual.prices || []).filter(row => row.store_id === "bauhaus" && row.verified
+    && row.external_id && productUrl("bauhaus", row.product_url) && row.product_url.endsWith("/p/" + row.external_id));
+  mappings.prices.unshift(...bauhausLinks);
+  const reader = createShopReader();
   const { observations, reports } = await collectSnapshotObservations(definitions, {
-    reader: createShopReader(), previous, mappings, candidateUrlsByMaterial, stores, slugs, log: console.log });
-  const snapshot = mergeCatalogSnapshot(previous, observations, definitions);
+    reader, previous, mappings, candidateUrlsByMaterial, stores, slugs, log: console.log });
+  if (stores.includes("bauhaus")) {
+    const selected = packs.filter(pack => slugs.includes(pack.target_slug)).map(pack => pack.material);
+    const knownOnly = { searchShop: (store, query, options) => options.mappedUrl
+      ? reader.searchShop(store, query, { ...options, allowDiscovery: false }) : { products: [] } };
+    const extra = await collectSnapshotObservations(selected, { reader: knownOnly, previous, mappings,
+      stores: ["bauhaus"], slugs: selected.map(material => material.slug), log: console.log });
+    observations.push(...extra.observations);
+    reports.push(...extra.reports);
+  }
+  const snapshot = mergeCatalogSnapshot(previous, observations, allDefinitions);
   if (observations.length) {
     await mkdir(dirname(outputPath), { recursive: true });
     const temporary = `${outputPath}.${process.pid}.tmp`;
